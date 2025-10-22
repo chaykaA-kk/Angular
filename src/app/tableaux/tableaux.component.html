@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="card shadow mb-4">
+    <div class="card-body">
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Nom</th>
+            <th>Prix</th>
+            <th>Date Création</th>
+            <!--<th>Catégorie</th>-->
+            <th>Actions</th>
+          </tr>
+        </thead>
+        @for (tableau of tableaux; track tableau.idTableau) {
+          <tbody>
+            <tr>
+              <td>{{tableau.idTableau}}</td>
+              <td>{{tableau.nomTableau}}</td>
+              <td>{{tableau.prixTableau}}</td>
+              <td>{{tableau.dateCreation | date:'dd/MM/yyyy'}}</td>
+              <!--<td>{{tableau.categorie?.nomCat}}</td>-->
+              <td>
+                <a class="btn btn-success" [routerLink]="['/updateTableau', tableau.idTableau]">Modifier</a>
+                <a class="btn btn-danger ms-2" (click)="supprimerTableau(tableau)">Supprimer</a>
+              </td>
+            </tr>
+          </tbody>
+        }
+        @empty {
+          <tbody>
+            <tr>
+              <td colspan="6">
+                <h1>Aucun tableau trouvé !</h1>
+              </td>
+            </tr>
+          </tbody>
+        }
+      </table>
+    </div>
+  </div>
+</div>

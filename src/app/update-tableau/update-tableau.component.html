@@ -1,0 +1,40 @@
+<div class="container">
+  <div>
+    <h2>Modifier un Tableau :</h2>
+  </div>
+  <form>
+    <div hidden class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Tableau</label>
+      <input type="text" [(ngModel)]="currentTableau.idTableau"
+        name="idTableau" class="form-control">
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Tableau</label>
+      <input type="text" [(ngModel)]="currentTableau.nomTableau"
+        name="nomTableau" class="form-control">
+    </div>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix Tableau</label>
+      <input type="number" [(ngModel)]="currentTableau.prixTableau"
+        name="prixTableau" class="form-control">
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date création</label>
+      <input type="date" [ngModel]="currentTableau.dateCreation | date: 'yyyy-MM-dd'"
+        (ngModelChange)="currentTableau.dateCreation = $event"
+        name="dateCreation" class="form-control">
+    </div>
+   <!--  <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Catégorie</label>
+      <select class="form-control form-control-lg" id="idCat" name="idCat"
+        [(ngModel)]="updatedCatId">
+        @for(cat of categories; track cat.idCat) {
+          <option [value]="cat.idCat">{{cat.nomCat}}</option>
+        }
+      </select>
+    </div> -->
+    <div class="mt-2">
+      <button type="submit" (click)="updateTableau()" class="btn btn-success">Modifier</button>
+    </div>
+  </form>
+</div>
